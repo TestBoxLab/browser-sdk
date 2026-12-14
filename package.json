@@ -37,7 +37,7 @@
     "prettier": "^2.7.1",
     "semantic-release": "^25.0.3",
     "swc-loader": "^0.2.6",
-    "tar": ">=7.5.21 < 7.6.0",
+    "tar": "^8.0.2",
     "tmp": ">=0.2.4 < 0.3.0",
     "typescript": "^4.8.4",
     "webpack": "^5.91.0",
@@ -54,19 +54,24 @@
     "(v6 would drop them but requires Node >=22), 'ip-address' via npm's socks chain,",
     "'qs' via express/@cypress/request. The 'npm' override updates dependencies",
     "bundled by npm, including tar, brace-expansion, ip-address, postcss-selector-parser",
-    "and undici. Safe to drop an override once the parent dep resolves a patched",
-    "version on its own."
+    "and undici. 'websocket-driver' comes via sockjs (pins ^0.7), 'css-what' via",
+    "html-webpack-plugin's renderkid/css-select@4, and 'rimraf' under npm-dts pulls",
+    "a glob/minimatch without advisories. Safe to drop an override once the parent",
+    "dep resolves a patched version on its own."
   ],
   "overrides": {
     "qs": ">=6.16.1 <7.0.0",
     "ws": ">=8.21.0 <9.0.0",
     "uuid": ">=11.1.1 <12.0.0",
     "ip-address": ">=10.7.1 <11.0.0",
-    "http-proxy-middleware": ">=2.0.10 <3.0.0",
+    "http-proxy-middleware": ">=2.0.11 <3.0.0",
     "npm-dts": {
-      "tmp": "$tmp"
+      "tmp": "$tmp",
+      "rimraf": ">=6.1.5 <7.0.0"
     },
     "npm": ">=11.21.2 <12.0.0",
-    "picomatch": ">=4.0.4 <5.0.0"
+    "picomatch": ">=4.0.4 <5.0.0",
+    "css-what": ">=8.1.0 <9.0.0",
+    "websocket-driver": ">=0.8.0 <0.9.0"
   }
 }
